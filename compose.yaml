@@ -4,3 +4,12 @@ services:
     ports: 
       - "8000:8000"
     command: "uvicorn bot.presentation.api.app:app --host 0.0.0.0 --port 8000"
+  db:
+    image: postgres:17
+    env_file:
+      - ".env"
+    volumes:
+      - "postgres_data:/var/lib/postgresql/data"
+
+volumes:
+  postgres_data:
